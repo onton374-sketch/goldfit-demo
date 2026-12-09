@@ -1,0 +1,883 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GOLD FIT — фитнес-клуб на Соликамской, 16 | Екатеринбург</title>
+<meta name="description" content="GOLD FIT — фитнес-клуб в Сортировке: тренажёрный зал, групповые программы, сайкл, сауна и массаж. Соликамская, 16, 3 этаж. 8:00–22:00. Первая тренировка 49 ₽.">
+<meta name="theme-color" content="#161513">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{
+  --bg:#161513;
+  --bg-deep:#12110f;
+  --card:#1c1a18;
+  --raised:#262421;
+  --line:rgba(239,233,222,.08);
+  --line-strong:rgba(239,233,222,.16);
+  --text:#efe9de;
+  --text-2:#aaa398;
+  --muted:#8a847a;
+  --accent:#d3a24f;
+  --accent-ink:#1a1510;
+  --ok:#4cc38a;
+  --bad:#e5484d;
+  --r-sm:6px;
+  --r-md:10px;
+  --r-lg:14px;
+  --r-xl:18px;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font:15px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+h1,h2,h3,p{margin:0}
+.wrap{width:min(1160px,100%);margin:0 auto;padding:0 32px}
+.num{font-variant-numeric:tabular-nums}
+
+.display{
+  font-family:"Fira Sans Condensed",Inter,system-ui,sans-serif;
+  font-weight:600;line-height:1.04;letter-spacing:-.02em;
+}
+h1.display{font-size:clamp(40px,5.6vw,68px);letter-spacing:-.025em}
+h2.display{font-size:clamp(30px,3.4vw,42px)}
+
+.label{
+  display:flex;align-items:center;gap:10px;
+  font-size:13px;color:var(--muted);
+}
+.label::before{content:"";width:14px;height:1px;background:var(--line-strong);flex:none}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  height:46px;padding:0 20px;border-radius:var(--r-md);
+  font-size:14px;font-weight:500;letter-spacing:0;
+  background:var(--accent);color:var(--accent-ink);
+  transition:background-color .16s var(--ease),border-color .16s var(--ease),color .16s var(--ease);
+}
+.btn:hover{background:#dfae5b}
+.btn:active{background:#c3943f}
+.btn.ghost{background:var(--raised);color:var(--text);border:1px solid var(--line-strong)}
+.btn.ghost:hover{background:#2e2b27;border-color:rgba(239,233,222,.24)}
+.btn.block{width:100%}
+.btn.sm{height:36px;padding:0 14px;font-size:13px}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.btn:focus-visible,.tab:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.burger:focus-visible{
+  outline:2px solid var(--accent);outline-offset:3px;
+}
+
+/* nav */
+.nav{
+  position:fixed;inset:0 0 auto;z-index:40;height:64px;display:flex;align-items:center;
+  border-bottom:1px solid transparent;
+  transition:background-color .2s var(--ease),border-color .2s var(--ease);
+}
+.nav.scrolled{background:rgba(22,21,19,.9);backdrop-filter:blur(12px);border-color:var(--line)}
+.nav-inner{display:flex;align-items:center;gap:32px}
+.brand{display:flex;align-items:baseline;gap:6px;font-family:"Fira Sans Condensed",sans-serif;font-weight:600;font-size:19px;letter-spacing:.02em}
+.brand em{font-style:normal;color:var(--accent)}
+.brand small{font-family:Inter,sans-serif;font-size:11px;font-weight:400;color:var(--muted);letter-spacing:0;margin-left:2px}
+.nav-links{display:flex;gap:24px;margin-left:auto;font-size:13.5px;color:var(--text-2)}
+.nav-links a{transition:color .16s var(--ease)}
+.nav-links a:hover{color:var(--text)}
+.nav .btn{margin-left:8px}
+.burger{display:none;width:40px;height:40px;border:1px solid var(--line-strong);border-radius:var(--r-md);position:relative;margin-left:auto}
+.burger i{position:absolute;left:11px;width:18px;height:1.5px;background:var(--text);transition:transform .18s var(--ease),opacity .18s var(--ease)}
+.burger i:nth-child(1){top:14px}
+.burger i:nth-child(2){top:19px}
+.burger i:nth-child(3){top:24px}
+body.menu-open .burger i:nth-child(1){transform:translateY(5px) rotate(45deg)}
+body.menu-open .burger i:nth-child(2){opacity:0}
+body.menu-open .burger i:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
+
+.menu{
+  position:fixed;inset:0;z-index:39;background:var(--bg);
+  display:flex;flex-direction:column;justify-content:center;gap:4px;padding:80px 24px 32px;
+  opacity:0;pointer-events:none;transition:opacity .18s var(--ease);
+}
+body.menu-open .menu{opacity:1;pointer-events:auto}
+.menu a{font-family:"Fira Sans Condensed",sans-serif;font-size:24px;font-weight:500;padding:12px 0;border-bottom:1px solid var(--line)}
+.menu .phone{font-family:Inter,sans-serif;font-size:16px;color:var(--accent);border:0;margin-top:20px}
+@media (min-width:861px){.menu{display:none}}
+
+/* hero */
+.hero{padding:128px 0 80px;border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(300px,.7fr);gap:64px;align-items:center}
+.hero h1{margin:20px 0 0;max-width:11em}
+.hero .lede{max-width:34em;color:var(--text-2);font-size:17px;line-height:1.6;margin-top:20px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+.hero-promo{display:flex;align-items:center;gap:8px;margin-top:24px;font-size:14px;color:var(--text-2)}
+.hero-promo b{font-weight:500;color:var(--text);font-variant-numeric:tabular-nums}
+.hero-promo i{width:6px;height:6px;background:var(--accent);flex:none}
+
+.facts{border-top:1px solid var(--line)}
+.fact{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.fact .k{font-size:13px;color:var(--muted);line-height:1.4}
+.fact .v{font-family:"Fira Sans Condensed",sans-serif;font-weight:600;font-size:22px;letter-spacing:-.01em;white-space:nowrap}
+.fact .v small{font-family:Inter,sans-serif;font-size:12px;font-weight:400;color:var(--muted);margin-left:6px;letter-spacing:0}
+.facts .note{font-size:12.5px;color:var(--muted);padding-top:14px}
+
+/* direction strip */
+.strip{border-bottom:1px solid var(--line);background:var(--bg-deep)}
+.strip ul{list-style:none;margin:0;padding:16px 0;display:flex;flex-wrap:wrap;gap:8px 0;font-size:13px;color:var(--text-2)}
+.strip li{display:flex;align-items:center}
+.strip li:not(:last-child)::after{content:"";width:1px;height:12px;background:var(--line-strong);margin:0 14px}
+
+/* sections */
+section{position:relative}
+.sec{padding:96px 0}
+.sec + .sec{border-top:1px solid var(--line)}
+.sec-head{margin-bottom:40px}
+.sec-head h2{margin-top:14px}
+.sec-head p{color:var(--text-2);max-width:34em;margin-top:14px}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
+.about-copy p{color:var(--text-2);font-size:15.5px}
+.about-copy p + p{margin-top:14px}
+.spec{list-style:none;margin:32px 0 0;padding:0;border-top:1px solid var(--line)}
+.spec li{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}
+.spec .k{font-size:13.5px;color:var(--muted)}
+.spec .v{font-family:"Fira Sans Condensed",sans-serif;font-weight:600;font-size:19px}
+.spec .v small{font-family:Inter,sans-serif;font-size:12px;font-weight:400;color:var(--muted);margin-left:6px}
+
+.visual{
+  position:relative;border:1px solid var(--line);border-radius:var(--r-lg);
+  background:linear-gradient(180deg,#1d1b18,#151412);
+  padding:32px;display:grid;place-items:center;min-height:340px;
+}
+.member-card{
+  position:relative;width:min(360px,100%);aspect-ratio:1.6;border-radius:12px;
+  padding:20px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;
+  background:linear-gradient(150deg,#e0c184 0%,#cfa75f 42%,#b98d3f 78%,#a1792f 100%);
+  color:#221a0c;transform:rotate(-4deg);
+  box-shadow:0 24px 48px -24px rgba(0,0,0,.8);
+}
+.member-card::before{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.32) 47%,transparent 62%);
+  transform:translateX(-20%);
+}
+.mc-top,.mc-bottom{position:relative;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.mc-brand{font-family:"Fira Sans Condensed",sans-serif;font-weight:600;font-size:19px;letter-spacing:.02em}
+.mc-brand em{font-style:normal;opacity:.6}
+.mc-top small{font-size:10px;line-height:1.5;opacity:.72;text-align:right}
+.mc-mid{position:relative;display:flex;align-items:center;gap:14px}
+.mc-chip{width:36px;height:26px;border-radius:4px;border:1px solid rgba(34,26,12,.35);background:linear-gradient(135deg,#8f6f30,#e8d19a 45%,#8f6f30);flex:none}
+.mc-num{font-family:"Fira Sans Condensed",sans-serif;font-size:26px;letter-spacing:.1em}
+.mc-bottom{font-size:9.5px;letter-spacing:.04em;opacity:.72;align-items:flex-end}
+.mc-caption{position:absolute;left:14px;bottom:-28px;font-size:12px;color:var(--muted)}
+
+/* directions */
+.dirs{display:grid;grid-template-columns:repeat(2,1fr);gap:0 48px;border-top:1px solid var(--line)}
+.dir{padding:18px 0;border-bottom:1px solid var(--line)}
+.dir h3{font-family:"Fira Sans Condensed",sans-serif;font-weight:600;font-size:18px;line-height:1.3}
+.dir p{font-size:13.5px;color:var(--muted);margin-top:2px;line-height:1.5}
+
+/* prices */
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
+.price{
+  border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;background:var(--card);
+  display:flex;flex-direction:column;
+}
+.price.hot{border-color:rgba(211,162,79,.4);background:var(--raised)}
+.price .cap{font-size:13px;color:var(--muted)}
+.price .sum{font-family:"Fira Sans Condensed",sans-serif;font-weight:600;font-size:38px;line-height:1;margin:14px 0 4px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.price .sum small{font-family:Inter,sans-serif;font-size:13px;font-weight:400;color:var(--muted);letter-spacing:0}
+.price ul{list-style:none;padding:0;margin:20px 0 24px;display:grid;gap:8px;font-size:13.5px;color:var(--text-2)}
+.price li{display:flex;gap:10px}
+.price li::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--muted);margin-top:9px;flex:none}
+.price .btn{margin-top:auto}
+.price-note{margin-top:24px;font-size:13px;color:var(--muted)}
+
+/* schedule */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px}
+.tab{
+  height:34px;padding:0 14px;border-radius:var(--r-sm);border:1px solid var(--line);
+  font-size:13px;color:var(--text-2);
+  transition:background-color .16s var(--ease),color .16s var(--ease),border-color .16s var(--ease);
+}
+.tab:hover{color:var(--text);border-color:var(--line-strong)}
+.tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.sched{border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;background:var(--card)}
+.sched-row{
+  display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:16px;align-items:center;
+  padding:15px 20px;border-bottom:1px solid var(--line);
+}
+.sched-row:last-child{border-bottom:0}
+.sched-row.head{font-size:12px;color:var(--muted);padding:10px 20px;background:var(--bg-deep)}
+.sched-row .time{font-family:"Fira Sans Condensed",sans-serif;font-weight:600;font-size:17px;font-variant-numeric:tabular-nums}
+.sched-row .name{font-size:14px}
+.sched-row .hall{font-size:13px;color:var(--text-2);text-align:right;font-variant-numeric:tabular-nums}
+.sched-empty{padding:24px 20px;font-size:14px;color:var(--text-2)}
+.sched-note{margin-top:12px;font-size:12.5px;color:var(--muted)}
+
+/* join */
+.join{background:var(--bg-deep)}
+.join-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center}
+.join-copy p{color:var(--text-2);margin-top:24px;max-width:32em}
+.join-list{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:14px;font-size:14px;color:var(--text-2)}
+.join-list li{display:flex;gap:12px;align-items:baseline}
+.join-list li::before{content:"";width:10px;height:1px;background:var(--line-strong);flex:none;transform:translateY(-3px)}
+.form-card{border:1px solid var(--line);border-radius:var(--r-lg);padding:28px;background:var(--card)}
+.form-card h3{font-family:"Fira Sans Condensed",sans-serif;font-weight:600;font-size:20px}
+.form-card .hint{font-size:13px;color:var(--muted);margin-top:4px}
+.field{margin-top:16px}
+.field label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.field input,.field select{
+  width:100%;height:44px;background:var(--bg-deep);border:1px solid var(--line-strong);border-radius:var(--r-md);
+  padding:0 12px;color:var(--text);font:15px Inter,system-ui,sans-serif;outline:none;
+  transition:border-color .16s var(--ease),box-shadow .16s var(--ease);
+}
+.field select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238a847a' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:34px}
+.field input::placeholder{color:#6a655c}
+.field input:focus,.field select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(211,162,79,.14)}
+.field.bad input,.field.bad select{border-color:var(--bad)}
+.err{display:none;font-size:12.5px;color:#e88a8c;margin-top:6px}
+.field.bad .err{display:block}
+.consent{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:12.5px;color:var(--muted)}
+.consent input{width:16px;height:16px;margin-top:2px;accent-color:var(--accent)}
+form .btn{margin-top:20px}
+.form-foot{font-size:12px;color:var(--muted);margin-top:10px}
+
+.success{display:none}
+.success.on{display:block}
+.success .check{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(76,195,138,.35);background:rgba(76,195,138,.1);margin-bottom:16px}
+.success .check svg{width:20px;height:20px;stroke:var(--ok);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.success h3{font-family:"Fira Sans Condensed",sans-serif;font-weight:600;font-size:20px}
+.success .sum{margin:14px 0 16px;border:1px solid var(--line);border-radius:var(--r-md);padding:14px;font-size:13.5px;color:var(--text-2);line-height:1.7}
+.success .sum b{color:var(--text);font-weight:500}
+.success .msg-cap{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
+.msg{width:100%;background:var(--bg-deep);border:1px solid var(--line-strong);border-radius:var(--r-md);padding:10px 12px;color:var(--text-2);font:13px/1.6 Inter,system-ui,sans-serif;resize:vertical;min-height:84px}
+.msg:focus{outline:none;border-color:var(--accent)}
+.success .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.success .note{font-size:12.5px;color:var(--muted);margin-top:10px}
+.success .again{margin-top:16px}
+
+/* contacts */
+.contacts-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cbox{border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;background:var(--card)}
+.cbox .cap{font-size:12.5px;color:var(--muted)}
+.cbox .big{font-family:"Fira Sans Condensed",sans-serif;font-weight:600;font-size:22px;line-height:1.35;margin-top:8px}
+.cbox .big a:hover{color:var(--accent)}
+.cbox .sub{font-size:13px;color:var(--muted);margin-top:6px}
+.cbox .cap + .cap{margin-top:20px}
+.cbox .sub + .cap{margin-top:20px}
+.cbox .links{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:13.5px;color:var(--text-2)}
+.cbox .links a{border-bottom:1px solid var(--line-strong);padding-bottom:1px;transition:color .16s var(--ease),border-color .16s var(--ease)}
+.cbox .links a:hover{color:var(--text);border-color:var(--accent)}
+.map-link{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:16px;
+  border:1px solid var(--line);border-radius:var(--r-lg);padding:18px 24px;background:var(--card);
+  transition:background-color .16s var(--ease),border-color .16s var(--ease);
+}
+.map-link:hover{background:var(--raised);border-color:var(--line-strong)}
+.map-link .t{font-family:"Fira Sans Condensed",sans-serif;font-weight:600;font-size:16px}
+.map-link small{display:block;font-family:Inter,sans-serif;font-weight:400;font-size:12.5px;color:var(--muted);margin-top:2px}
+.map-link svg{width:20px;height:20px;stroke:var(--muted);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:32px 0 40px;color:var(--muted);font-size:12.5px}
+.foot{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
+.foot .brand{font-size:16px}
+.foot .demo{max-width:46em;line-height:1.6}
+
+/* mobile cta */
+.mobile-cta{
+  position:fixed;left:0;right:0;bottom:0;z-index:35;display:none;gap:8px;padding:10px 16px;
+  background:rgba(22,21,19,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line);
+}
+.mobile-cta.hide{display:none}
+.mobile-cta .btn{flex:1}
+.mobile-cta .call{width:46px;flex:none;display:grid;place-items:center;border:1px solid var(--line-strong);border-radius:var(--r-md);background:var(--raised)}
+.mobile-cta svg{width:18px;height:18px;stroke:var(--text);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+
+/* one entrance */
+.enter{animation:enter .42s var(--ease) both}
+.enter.d1{animation-delay:.06s}
+.enter.d2{animation-delay:.12s}
+.enter.d3{animation-delay:.18s}
+@keyframes enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+@media (max-width:1080px){
+  .hero-grid{grid-template-columns:1fr;gap:40px;align-items:start}
+  .facts{max-width:480px}
+  .about-grid,.join-grid{grid-template-columns:1fr;gap:40px}
+  .visual{min-height:300px}
+  .dirs{grid-template-columns:1fr}
+  .contacts-grid{grid-template-columns:1fr 1fr}
+  .contacts-grid .cbox:first-child{grid-column:1/-1}
+}
+@media (max-width:860px){
+  .wrap{padding:0 20px}
+  .nav-links,.nav .btn{display:none}
+  .burger{display:block}
+  .sec{padding:64px 0}
+  .hero{padding:96px 0 56px}
+  .price-grid{grid-template-columns:1fr;gap:12px}
+  .tabs{gap:4px}
+  .tab{padding:0 10px}
+  .sched-row{grid-template-columns:72px minmax(0,1fr);row-gap:4px;padding:14px 16px}
+  .sched-row.head{display:none}
+  .sched-row .hall{grid-column:2;text-align:left;font-size:12px}
+  .mobile-cta{display:flex}
+  body{padding-bottom:72px}
+  .contacts-grid{grid-template-columns:1fr}
+  .contacts-grid .cbox:first-child{grid-column:auto}
+  .mc-caption{bottom:-24px}
+}
+@media (max-width:520px){
+  .hero-actions{flex-direction:column;align-items:stretch}
+  .hero-actions .btn{width:100%}
+  .form-card{padding:20px}
+  .price .sum{font-size:34px}
+  .sec-head{margin-bottom:28px}
+  .visual{padding:20px 20px 32px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top" aria-label="GOLD FIT, на главную">GOLD<em>FIT</em><small>фитнес-клуб</small></a>
+    <nav class="nav-links" aria-label="Разделы страницы">
+      <a href="#about">О клубе</a>
+      <a href="#directions">Направления</a>
+      <a href="#prices">Цены</a>
+      <a href="#schedule">Расписание</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a class="btn sm" href="#join">Записаться</a>
+    <button class="burger" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
+  </div>
+</header>
+
+<div class="menu" id="menu">
+  <a href="#about">О клубе</a>
+  <a href="#directions">Направления</a>
+  <a href="#prices">Цены</a>
+  <a href="#schedule">Расписание</a>
+  <a href="#join">Записаться</a>
+  <a href="#contacts">Контакты</a>
+  <a class="phone" href="tel:+79826945180">+7 982 694-51-80</a>
+</div>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="enter">
+      <p class="label">Екатеринбург, Соликамская 16</p>
+      <h1 class="display">Свой зал в Сортировке</h1>
+      <p class="lede">Тренажёрный зал, групповые программы, сайкл, сауна и массаж. Третий этаж, три минуты от метро «Уральская».</p>
+      <div class="hero-actions">
+        <a class="btn" href="#join">Записаться на тренировку</a>
+        <a class="btn ghost" href="#prices">Цены и абонементы</a>
+      </div>
+      <p class="hero-promo"><i aria-hidden="true"></i>первая тренировка <b>49 ₽</b> для новых клиентов</p>
+    </div>
+
+    <div class="facts enter d1">
+      <div class="fact"><span class="k">Рейтинг в 2ГИС</span><span class="v num">4,6<small>55 отзывов</small></span></div>
+      <div class="fact"><span class="k">Работаем каждый день</span><span class="v num">8:00–22:00</span></div>
+      <div class="fact"><span class="k">Абонемент на месяц</span><span class="v num">1 900 ₽</span></div>
+      <p class="note">Номинант премии 2ГИС 2026</p>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="wrap">
+    <ul aria-label="Направления клуба">
+      <li>Тренажёрный зал</li><li>Йога</li><li>Пилатес</li><li>Стретчинг</li><li>Зумба</li><li>Джампинг</li><li>Сайкл</li><li>Танцы</li><li>Детский фитнес</li><li>Массаж</li><li>Сауна</li>
+    </ul>
+  </div>
+</div>
+
+<section class="sec" id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-copy">
+        <p class="label">О клубе</p>
+        <h2 class="display" style="margin-top:14px">Клуб в своём районе</h2>
+        <p style="margin-top:16px">Работаем в Сортировке с 8 утра до 10 вечера, успеваете до работы и после. В зале тренажёры, свободные веса, кардио и зона функционального тренинга, рядом зал для групповых занятий.</p>
+        <p>Абонемент даёт всё сразу: зал, любые групповые занятия, сауна. Разовое посещение тоже можно, приходите без обязательств и посмотрите, как у нас.</p>
+        <ul class="spec">
+          <li><span class="k">Месяц без ограничений</span><span class="v num">1 900 ₽</span></li>
+          <li><span class="k">Год с фиксированной ценой</span><span class="v num">15 200 ₽</span></li>
+          <li><span class="k">Оценка в 2ГИС</span><span class="v num">4,6<small>55 отзывов</small></span></li>
+        </ul>
+      </div>
+
+      <div class="visual">
+        <div class="member-card" role="img" aria-label="Клубная карта GOLD FIT на 2026 год">
+          <div class="mc-top">
+            <div class="mc-brand">GOLD<em>FIT</em></div>
+            <small>член клуба<br>2026 / 01</small>
+          </div>
+          <div class="mc-mid">
+            <span class="mc-chip" aria-hidden="true"></span>
+            <span class="mc-num num">№ 0148</span>
+          </div>
+          <div class="mc-bottom">
+            <span>Соликамская, 16 · 3 этаж</span>
+            <span>Екатеринбург</span>
+          </div>
+        </div>
+        <p class="mc-caption">Клубная карта</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="directions">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="label">Направления</p>
+      <h2 class="display">Чем можно заниматься</h2>
+      <p>Один абонемент на весь клуб. Группы ведут тренеры, на зале всегда есть кому задать вопрос.</p>
+    </div>
+
+    <div class="dirs">
+      <article class="dir">
+        <h3>Тренажёрный зал</h3><p>Свободные веса, рамы, кардио и функциональная зона.</p>
+      </article>
+      <article class="dir">
+        <h3>Групповые занятия</h3><p>Йога, пилатес, стретчинг, зумба, джампинг и танцы.</p>
+      </article>
+      <article class="dir">
+        <h3>Сайкл</h3><p>Интервальные занятия на велотренажёрах под музыку.</p>
+      </article>
+      <article class="dir">
+        <h3>Функциональный тренинг</h3><p>Работа с весом тела, петли и кроссфит-снаряды.</p>
+      </article>
+      <article class="dir">
+        <h3>Персональный тренер</h3><p>Разберёт технику и соберёт программу под вашу цель.</p>
+      </article>
+      <article class="dir">
+        <h3>Детский фитнес</h3><p>Акробатика и подвижные занятия для детей.</p>
+      </article>
+      <article class="dir">
+        <h3>Сауна</h3><p>Восстановление после тренировки, входит в абонемент.</p>
+      </article>
+      <article class="dir">
+        <h3>Массаж</h3><p>Курсы и разовое посещение по записи.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="prices">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="label">Цены</p>
+      <h2 class="display">Сколько стоит</h2>
+      <p>Абонемент включает зал, группы и сауну. Оплата картой, наличными или по QR-коду.</p>
+    </div>
+
+    <div class="price-grid">
+      <article class="price">
+        <div class="cap">Первая тренировка</div>
+        <div class="sum">49 ₽<small>/раз</small></div>
+        <ul>
+          <li>Знакомство с клубом и тренером</li>
+          <li>Любая групповая программа</li>
+          <li>Только для новых клиентов</li>
+        </ul>
+        <a class="btn ghost block" href="#join">Записаться</a>
+      </article>
+
+      <article class="price hot">
+        <div class="cap">Абонемент на месяц</div>
+        <div class="sum">1 900 ₽<small>/мес</small></div>
+        <ul>
+          <li>Без ограничений по времени</li>
+          <li>Все групповые программы</li>
+          <li>Тренажёрный зал и функциональная зона</li>
+          <li>Сауна</li>
+          <li>Поможем собрать программу на старте</li>
+        </ul>
+        <a class="btn block" href="#join">Записаться</a>
+      </article>
+
+      <article class="price">
+        <div class="cap">Абонемент на год</div>
+        <div class="sum">15 200 ₽<small>/год</small></div>
+        <ul>
+          <li>Всё, что в месячном</li>
+          <li>Около 1 270 ₽ в месяц</li>
+          <li>Фиксируем цену на год</li>
+          <li>Можно оформить в рассрочку</li>
+        </ul>
+        <a class="btn ghost block" href="#join">Записаться</a>
+      </article>
+    </div>
+
+    <p class="price-note">Цены из карточки клуба в 2ГИС. Разовое посещение без акции — по запросу на ресепшене.</p>
+  </div>
+</section>
+
+<section class="sec" id="schedule">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="label">Расписание</p>
+      <h2 class="display">Группы на неделю</h2>
+      <p>Выберите день. Занятия идут 45–60 минут, запись за сутки на ресепшене или в ВК.</p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="День недели" id="tabs"></div>
+    <div class="sched" role="tabpanel" id="sched" aria-live="polite"></div>
+    <p class="sched-note">Пример сетки. На демо-макете расписание образец, подставим ваше настоящее.</p>
+  </div>
+</section>
+
+<section class="sec join" id="join">
+  <div class="wrap join-grid">
+    <div class="join-copy">
+      <p class="label">Запись</p>
+      <h2 class="display" style="margin-top:14px">Первая тренировка</h2>
+      <p>Оставьте имя и телефон, перезвоним, подберём время и расскажем про акцию 49 ₽. Или напишите нам в ВК, там отвечают быстрее.</p>
+      <ul class="join-list">
+        <li>Без обязательств: посмотрите зал и решите</li>
+        <li>Запись на удобное время с 8:00 до 22:00</li>
+        <li>Напомним в ВК и ответим на вопросы</li>
+      </ul>
+    </div>
+
+    <div class="form-card">
+      <form id="joinForm" novalidate>
+        <h3>Записаться</h3>
+        <p class="hint">Четыре поля, минута.</p>
+
+        <div class="field" id="f-name">
+          <label for="name">Имя</label>
+          <input id="name" name="name" type="text" placeholder="Как к вам обращаться" autocomplete="name">
+          <div class="err">Напишите имя, хотя бы два символа</div>
+        </div>
+
+        <div class="field" id="f-phone">
+          <label for="phone">Телефон</label>
+          <input id="phone" name="phone" type="tel" inputmode="tel" placeholder="+7 (999) 123-45-67" autocomplete="tel">
+          <div class="err">Нужен номер из 11 цифр</div>
+        </div>
+
+        <div class="field" id="f-dir">
+          <label for="dir">Направление</label>
+          <select id="dir" name="dir">
+            <option value="">Выберите или спросите</option>
+            <option>Тренажёрный зал</option>
+            <option>Йога</option>
+            <option>Пилатес</option>
+            <option>Стретчинг</option>
+            <option>Зумба</option>
+            <option>Джампинг</option>
+            <option>Сайкл</option>
+            <option>Танцы</option>
+            <option>Детский фитнес</option>
+            <option>Персональный тренер</option>
+            <option>Массаж</option>
+            <option>Пока не знаю</option>
+          </select>
+        </div>
+
+        <div class="field" id="f-time">
+          <label for="time">Удобное время</label>
+          <select id="time" name="time">
+            <option value="">Любое</option>
+            <option>Утро, 8:00–12:00</option>
+            <option>День, 12:00–17:00</option>
+            <option>Вечер, 17:00–22:00</option>
+          </select>
+        </div>
+
+        <label class="consent">
+          <input type="checkbox" id="agree">
+          <span>Согласен на обработку контактов, чтобы со мной связались по заявке</span>
+        </label>
+
+        <button class="btn block" type="submit" id="submitBtn">Записаться на тренировку</button>
+        <p class="form-foot">Демо-макет: заявка сохраняется на устройстве и отправляется в ВК клуба.</p>
+      </form>
+
+      <div class="success" id="success">
+        <div class="check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div>
+        <h3>Заявка готова</h3>
+        <div class="sum" id="sum"></div>
+        <label class="msg-cap" for="msgText">Текст заявки</label>
+        <textarea id="msgText" class="msg" rows="4" readonly aria-label="Текст заявки"></textarea>
+        <div class="row">
+          <a class="btn" id="sendVk" href="https://vk.me/goldfit" target="_blank" rel="noopener">Отправить в ВК</a>
+          <button class="btn ghost" type="button" id="copyBtn">Скопировать текст</button>
+        </div>
+        <p class="note">Откроется чат клуба, текст заявки уже будет в буфере, вставьте его в сообщение.</p>
+        <button class="btn ghost sm again" type="button" id="againBtn">Заполнить ещё раз</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="contacts">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="label">Контакты</p>
+      <h2 class="display">Как нас найти</h2>
+      <p>Соликамская, 16, третий этаж. Вход со стороны улицы, парковка у дома.</p>
+    </div>
+
+    <div class="contacts-grid">
+      <div class="cbox">
+        <div class="cap">Адрес</div>
+        <div class="big">Соликамская, 16<br>3 этаж</div>
+        <div class="sub">Екатеринбург, Железнодорожный район, три минуты от метро «Уральская»</div>
+        <div class="links">
+          <a href="https://2gis.ru/firm/70000001059470015" target="_blank" rel="noopener">2ГИС</a>
+          <a href="https://yandex.ru/maps/org/gold_fit/144221269786/" target="_blank" rel="noopener">Яндекс Карты</a>
+        </div>
+      </div>
+
+      <div class="cbox">
+        <div class="cap">Часы работы</div>
+        <div class="big num">8:00–22:00</div>
+        <div class="sub">Пн–Пт · Сб–Вс 9:00–21:00</div>
+        <div class="cap">Телефон</div>
+        <div class="big num"><a href="tel:+79826945180">+7 982 694-51-80</a></div>
+      </div>
+
+      <div class="cbox">
+        <div class="cap">Написать</div>
+        <div class="big"><a href="https://vk.me/goldfit" target="_blank" rel="noopener">ВКонтакте</a></div>
+        <div class="sub">Отвечаем в сообщениях сообщества</div>
+        <div class="links">
+          <a href="https://vk.ru/goldfit" target="_blank" rel="noopener">Страница клуба</a>
+          <a href="https://t.me/ekbgoldfit" target="_blank" rel="noopener">Telegram</a>
+        </div>
+      </div>
+    </div>
+
+    <a class="map-link" href="https://yandex.ru/maps/org/gold_fit/144221269786/" target="_blank" rel="noopener">
+      <span class="t">Открыть на карте<small>Яндекс Карты · Соликамская, 16</small></span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>
+    </a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="#top">GOLD<em>FIT</em></a>
+    <p class="demo">Демо-макет. Цены, часы и рейтинг взяты из карточки клуба в 2ГИС, расписание — образец. Это не официальный сайт GOLD FIT.</p>
+    <p>© 2026, Екатеринбург</p>
+  </div>
+</footer>
+
+<div class="mobile-cta" id="mobileCta">
+  <a class="btn" href="#join">Записаться</a>
+  <a class="call" href="tel:+79826945180" aria-label="Позвонить в клуб"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></a>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var nav = document.getElementById("nav");
+  function onScroll(){ nav.classList.toggle("scrolled", window.scrollY > 16); }
+  window.addEventListener("scroll", onScroll, {passive:true});
+  onScroll();
+
+  var burger = document.getElementById("burger");
+  var menu = document.getElementById("menu");
+  function closeMenu(){
+    document.body.classList.remove("menu-open");
+    burger.setAttribute("aria-expanded","false");
+  }
+  burger.addEventListener("click", function(){
+    var open = document.body.classList.toggle("menu-open");
+    burger.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  menu.addEventListener("click", function(e){ if (e.target.closest("a")) closeMenu(); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeMenu(); });
+
+  document.addEventListener("click", function(e){
+    var a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    var id = a.getAttribute("href");
+    if (id.length < 2) return;
+    var el = document.querySelector(id);
+    if (!el) return;
+    e.preventDefault();
+    closeMenu();
+    var top = el.getBoundingClientRect().top + window.scrollY - 56;
+    window.scrollTo({top: top, behavior: "smooth"});
+  });
+
+  var SCHEDULE = {
+    "Пн": [["08:00","Йога","Зал 2","60 мин"],["10:00","Пилатес","Зал 2","55 мин"],["12:30","Стретчинг","Зал 2","45 мин"],["18:00","Зумба","Зал 1","55 мин"],["19:00","Сайкл","Сайкл-зал","45 мин"],["20:00","Функциональный тренинг","Зал 1","50 мин"]],
+    "Вт": [["08:00","Функциональный тренинг","Зал 1","50 мин"],["10:00","Йога","Зал 2","60 мин"],["12:30","Джампинг","Зал 1","45 мин"],["18:00","Пилатес","Зал 2","55 мин"],["19:00","Сайкл","Сайкл-зал","45 мин"],["20:00","Стретчинг","Зал 2","45 мин"]],
+    "Ср": [["08:00","Йога","Зал 2","60 мин"],["10:00","Стретчинг","Зал 2","45 мин"],["12:30","Пилатес","Зал 2","55 мин"],["17:30","Детский фитнес","Зал 1","45 мин"],["19:00","Зумба","Зал 1","55 мин"],["20:00","Сайкл","Сайкл-зал","45 мин"]],
+    "Чт": [["08:00","Пилатес","Зал 2","55 мин"],["10:00","Функциональный тренинг","Зал 1","50 мин"],["12:30","Йога","Зал 2","60 мин"],["18:00","Сайкл","Сайкл-зал","45 мин"],["19:00","Танцы","Зал 1","60 мин"],["20:00","Стретчинг","Зал 2","45 мин"]],
+    "Пт": [["08:00","Йога","Зал 2","60 мин"],["10:00","Зумба","Зал 1","55 мин"],["12:30","Пилатес","Зал 2","55 мин"],["18:00","Джампинг","Зал 1","45 мин"],["19:00","Сайкл","Сайкл-зал","45 мин"],["20:00","Функциональный тренинг","Зал 1","50 мин"]],
+    "Сб": [["10:00","Йога","Зал 2","60 мин"],["11:30","Детский фитнес","Зал 1","45 мин"],["12:30","Танцы","Зал 1","60 мин"],["14:00","Стретчинг","Зал 2","45 мин"],["16:00","Сайкл","Сайкл-зал","45 мин"]],
+    "Вс": [["10:00","Пилатес","Зал 2","55 мин"],["11:30","Зумба","Зал 1","55 мин"],["13:00","Йога","Зал 2","60 мин"],["15:00","Функциональный тренинг","Зал 1","50 мин"],["17:00","Сайкл","Сайкл-зал","45 мин"]]
+  };
+  var DAYS = Object.keys(SCHEDULE);
+  var tabs = document.getElementById("tabs");
+  var sched = document.getElementById("sched");
+  var today = new Date().getDay();
+  var current = DAYS[(today === 0 ? 6 : today - 1)] || "Пн";
+
+  DAYS.forEach(function(day){
+    var b = document.createElement("button");
+    b.className = "tab";
+    b.type = "button";
+    b.setAttribute("role","tab");
+    b.setAttribute("aria-selected", day === current ? "true" : "false");
+    b.textContent = day;
+    b.addEventListener("click", function(){ current = day; renderSchedule(); });
+    tabs.appendChild(b);
+  });
+
+  function renderSchedule(){
+    Array.prototype.forEach.call(tabs.children, function(b){
+      b.setAttribute("aria-selected", b.textContent === current ? "true" : "false");
+    });
+    var rows = SCHEDULE[current] || [];
+    var html = '<div class="sched-row head"><div>Время</div><div>Занятие</div><div style="text-align:right">Где и сколько</div></div>';
+    if (!rows.length) {
+      html += '<div class="sched-empty">В этот день групп нет, зал работает по обычному графику.</div>';
+    } else {
+      html += rows.map(function(r){
+        return '<div class="sched-row">' +
+          '<div class="time">' + r[0] + '</div>' +
+          '<div class="name">' + r[1] + '</div>' +
+          '<div class="hall">' + r[2] + ' · ' + r[3] + '</div>' +
+        '</div>';
+      }).join("");
+    }
+    sched.innerHTML = html;
+  }
+  renderSchedule();
+
+  var form = document.getElementById("joinForm");
+  var success = document.getElementById("success");
+  var phone = document.getElementById("phone");
+  var agree = document.getElementById("agree");
+  var sum = document.getElementById("sum");
+  var msgText = document.getElementById("msgText");
+  var lastText = "";
+
+  function digits(v){ return (v || "").replace(/\D/g, ""); }
+
+  phone.addEventListener("input", function(){
+    var d = digits(phone.value);
+    if (d[0] === "8") d = "7" + d.slice(1);
+    if (d[0] !== "7" && d.length) d = "7" + d;
+    d = d.slice(0, 11);
+    var out = "";
+    if (d.length) out = "+7";
+    if (d.length > 1) out += " (" + d.slice(1,4);
+    if (d.length >= 5) out += ") " + d.slice(4,7);
+    if (d.length >= 8) out += "-" + d.slice(7,9);
+    if (d.length >= 10) out += "-" + d.slice(9,11);
+    phone.value = out;
+  });
+
+  function setBad(id, bad){
+    document.getElementById(id).classList.toggle("bad", bad);
+  }
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var name = document.getElementById("name").value.trim();
+    var dir = document.getElementById("dir").value || "Не выбрано";
+    var time = document.getElementById("time").value || "Любое";
+    var okName = name.length >= 2;
+    var okPhone = digits(phone.value).length === 11;
+    var okAgree = agree.checked;
+    setBad("f-name", !okName);
+    setBad("f-phone", !okPhone);
+    agree.parentElement.style.color = okAgree ? "" : "#e88a8c";
+    if (!okName) { document.getElementById("name").focus(); return; }
+    if (!okPhone) { phone.focus(); return; }
+    if (!okAgree) { agree.focus(); return; }
+
+    var text = "Здравствуйте! Заявка с сайта GOLD FIT: " + name + ", " + phone.value +
+      ". Направление: " + dir + ". Удобное время: " + time + ".";
+    lastText = text;
+
+    try {
+      var key = "goldfit.requests.v1";
+      var list = JSON.parse(localStorage.getItem(key) || "[]");
+      list.unshift({name:name, phone:phone.value, dir:dir, time:time, at:new Date().toISOString()});
+      localStorage.setItem(key, JSON.stringify(list.slice(0, 50)));
+    } catch(err) {}
+
+    sum.innerHTML = "<b>" + escapeHtml(name) + "</b><br>" + escapeHtml(phone.value) +
+      "<br>Направление: " + escapeHtml(dir) + "<br>Время: " + escapeHtml(time);
+    msgText.value = text;
+    form.style.display = "none";
+    success.classList.add("on");
+    success.scrollIntoView({behavior:"smooth", block:"center"});
+    try { navigator.clipboard.writeText(text); } catch(err) {}
+  });
+
+  function escapeHtml(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+
+  document.getElementById("copyBtn").addEventListener("click", function(){
+    var btn = this, old = btn.textContent;
+    var text = msgText.value || lastText;
+    function done(){ btn.textContent = "Скопировано"; setTimeout(function(){ btn.textContent = old; }, 1600); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); done(); } catch(e) { btn.textContent = "Скопируйте вручную"; }
+      document.body.removeChild(ta);
+    }
+  });
+
+  msgText.addEventListener("focus", function(){ this.select(); });
+
+  document.getElementById("againBtn").addEventListener("click", function(){
+    success.classList.remove("on");
+    form.style.display = "";
+    form.reset();
+    agree.parentElement.style.color = "";
+    setBad("f-name", false);
+    setBad("f-phone", false);
+    document.getElementById("name").focus();
+  });
+
+  var cta = document.getElementById("mobileCta");
+  var join = document.getElementById("join");
+  if ("IntersectionObserver" in window && cta) {
+    var jio = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ cta.classList.toggle("hide", en.isIntersecting); });
+    }, {threshold:.25});
+    jio.observe(join);
+  }
+})();
+</script>
+</body>
+</html>
