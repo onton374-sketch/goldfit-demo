@@ -148,32 +148,9 @@ section{position:relative}
 .spec .v{font-family:"Fira Sans Condensed",sans-serif;font-weight:600;font-size:19px}
 .spec .v small{font-family:Inter,sans-serif;font-size:12px;font-weight:400;color:var(--muted);margin-left:6px}
 
-.visual{
-  position:relative;border:1px solid var(--line);border-radius:var(--r-lg);
-  background:linear-gradient(180deg,#1d1b18,#151412);
-  padding:32px;display:grid;place-items:center;min-height:340px;
-}
-.member-card{
-  position:relative;width:min(360px,100%);aspect-ratio:1.6;border-radius:12px;
-  padding:20px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;
-  background:linear-gradient(150deg,#e0c184 0%,#cfa75f 42%,#b98d3f 78%,#a1792f 100%);
-  color:#221a0c;transform:rotate(-4deg);
-  box-shadow:0 24px 48px -24px rgba(0,0,0,.8);
-}
-.member-card::before{
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.32) 47%,transparent 62%);
-  transform:translateX(-20%);
-}
-.mc-top,.mc-bottom{position:relative;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.mc-brand{font-family:"Fira Sans Condensed",sans-serif;font-weight:600;font-size:19px;letter-spacing:.02em}
-.mc-brand em{font-style:normal;opacity:.6}
-.mc-top small{font-size:10px;line-height:1.5;opacity:.72;text-align:right}
-.mc-mid{position:relative;display:flex;align-items:center;gap:14px}
-.mc-chip{width:36px;height:26px;border-radius:4px;border:1px solid rgba(34,26,12,.35);background:linear-gradient(135deg,#8f6f30,#e8d19a 45%,#8f6f30);flex:none}
-.mc-num{font-family:"Fira Sans Condensed",sans-serif;font-size:26px;letter-spacing:.1em}
-.mc-bottom{font-size:9.5px;letter-spacing:.04em;opacity:.72;align-items:flex-end}
-.mc-caption{position:absolute;left:14px;bottom:-28px;font-size:12px;color:var(--muted)}
+.photo{margin:0 0 0 auto;max-width:460px}
+.photo img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--card)}
+.photo figcaption{margin-top:12px;font-size:12.5px;color:var(--muted)}
 
 /* directions */
 .dirs{display:grid;grid-template-columns:repeat(2,1fr);gap:0 48px;border-top:1px solid var(--line)}
@@ -310,7 +287,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 40px;color:var(--muted);f
   .hero-grid{grid-template-columns:1fr;gap:40px;align-items:start}
   .facts{max-width:480px}
   .about-grid,.join-grid{grid-template-columns:1fr;gap:40px}
-  .visual{min-height:300px}
+  .photo{max-width:100%;margin:0}
   .dirs{grid-template-columns:1fr}
   .contacts-grid{grid-template-columns:1fr 1fr}
   .contacts-grid .cbox:first-child{grid-column:1/-1}
@@ -331,7 +308,6 @@ footer{border-top:1px solid var(--line);padding:32px 0 40px;color:var(--muted);f
   body{padding-bottom:72px}
   .contacts-grid{grid-template-columns:1fr}
   .contacts-grid .cbox:first-child{grid-column:auto}
-  .mc-caption{bottom:-24px}
 }
 @media (max-width:520px){
   .hero-actions{flex-direction:column;align-items:stretch}
@@ -339,7 +315,6 @@ footer{border-top:1px solid var(--line);padding:32px 0 40px;color:var(--muted);f
   .form-card{padding:20px}
   .price .sum{font-size:34px}
   .sec-head{margin-bottom:28px}
-  .visual{padding:20px 20px 32px}
 }
 
 @media (prefers-reduced-motion:reduce){
@@ -422,23 +397,10 @@ footer{border-top:1px solid var(--line);padding:32px 0 40px;color:var(--muted);f
         </ul>
       </div>
 
-      <div class="visual">
-        <div class="member-card" role="img" aria-label="Клубная карта GOLD FIT на 2026 год">
-          <div class="mc-top">
-            <div class="mc-brand">GOLD<em>FIT</em></div>
-            <small>член клуба<br>2026 / 01</small>
-          </div>
-          <div class="mc-mid">
-            <span class="mc-chip" aria-hidden="true"></span>
-            <span class="mc-num num">№ 0148</span>
-          </div>
-          <div class="mc-bottom">
-            <span>Соликамская, 16 · 3 этаж</span>
-            <span>Екатеринбург</span>
-          </div>
-        </div>
-        <p class="mc-caption">Клубная карта</p>
-      </div>
+      <figure class="photo">
+        <img src="img/coach.jpg" alt="Тренер клуба GOLD FIT" width="640" height="800" loading="lazy" decoding="async">
+        <figcaption>Тренер клуба. Фото из сообщества GOLD FIT во ВКонтакте</figcaption>
+      </figure>
     </div>
   </div>
 </section>
